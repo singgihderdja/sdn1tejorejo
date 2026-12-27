@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SD N 1 Tejorejo</title>
+  <meta name="description" content="Website resmi SD Negeri 1 Tejorejo: profil sekolah, visi dan misi, guru dan tenaga kependidikan, prestasi, serta berita terbaru.">
+  <meta name="theme-color" content="#7A1220">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="SD N 1 Tejorejo">
+  <meta property="og:description" content="Profil, prestasi, dan berita terbaru SD Negeri 1 Tejorejo.">
+  <link id="favicon" rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237A1220'/%3E%3Cpath d='M16 6l9 5-9 5-9-5 9-5zm-6 9v5c0 2 3 4 6 4s6-2 6-4v-5l-6 3.3L10 15z' fill='%23fff'/%3E%3C/svg%3E">
+  <!-- Percepat sambungan ke backend Google Apps Script -->
+  <link rel="preconnect" href="https://script.google.com">
+  <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style id="theme-vars">:root{--primary:#7A1220;--primary-dark:#5A0D18;--accent:#D4A017;--bg:#FFFFFF;--surface:#F8F5F4;--text:#1F1A1A;--header:#FFFFFF;--footer:#5A0D18;--btn:#7A1220;--card:#FFFFFF;--on-primary:#FFFFFF;--on-primary-dark:#FFFFFF;--on-accent:#1F1A1A;--on-header:#1F1A1A;--on-footer:#FFFFFF;--on-btn:#FFFFFF;}</style>
+  <script src="js/config.js"></script>
+  <script>
+    /* Dijalankan sebelum render pertama: pulihkan tema/mode gelap & mulai ambil data (paralel dengan unduhan CSS/JS). */
+    (function () {
+      try {
+        var css = localStorage.getItem('sdn1:v1:themecss'); if (css) document.getElementById('theme-vars').textContent = css;
+        if (localStorage.getItem('sdn1_theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      } catch (e) {}
+      try {
+        var u = (window.APP_CONFIG || {}).GAS_URL || '';
+        if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u)) return;
+        var v = 0; try { var c = JSON.parse(localStorage.getItem('sdn1:v1:pub') || 'null'); if (c && c.v) v = c.v; } catch (e) {}
+        window.__PUB__ = fetch(u + '?action=public&v=' + v, { redirect: 'follow' }).then(function (r) { return r.text(); }).then(function (t) { return JSON.parse(t); });
+        window.__PUB__.catch(function () {});
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=1.0.0">
+</head>
+<body data-mode="public">
+  <a href="#" class="skip-link" data-act="skip">Lewati ke konten utama</a>
+  <noscript><div style="padding:24px;font-family:sans-serif">Situs ini memerlukan JavaScript. Mohon aktifkan JavaScript pada browser Anda.</div></noscript>
+
+  <div id="boot-loader" class="boot-loader" role="status" aria-live="polite">
+    <div class="spinner" aria-hidden="true"></div>
+    <span>Memuat situs sekolah…</span>
+  </div>
+
+  <!-- ══ KERANGKA PUBLIK ══ -->
+  <div id="public-shell" hidden>
+    <div id="pub-topbar" class="topbar"></div>
+    <header id="pub-header" class="site-header"></header>
+    <div id="pub-drawer" class="drawer" hidden></div>
+    <main id="public-main" class="public-main" tabindex="-1"></main>
+    <footer id="pub-footer" class="site-footer"></footer>
+  </div>
+
+  <!-- ══ KERANGKA ADMIN (diisi saat modul admin dimuat) ══ -->
+  <div id="admin-shell" class="admin-shell" hidden>
+    <aside id="admin-sidebar" class="admin-sidebar" aria-label="Menu admin"></aside>
+    <div id="admin-scrim" class="admin-scrim" data-act="admin-menu-close" hidden></div>
+    <div class="admin-body">
+      <header id="admin-topbar" class="admin-topbar"></header>
+      <main id="admin-main" class="admin-main" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="false"></div>
+  <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+
+  <script src="js/icons.js?v=1.0.0"></script>
+  <script src="js/api.js?v=1.0.0"></script>
+  <script src="js/core.js?v=1.0.0"></script>
+  <script src="js/public.js?v=1.0.0"></script>
+  <script src="js/app.js?v=1.0.0"></script>
+</body>
+</html>
